@@ -1,0 +1,404 @@
+basic_bios.o:
+  Debug symbols:
+    Count:                         52
+    Index:                          0
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:            "unused_space"
+      Value:               0x0000FFE0  (65504)
+      Size:                    0x0000  (0)
+    Index:                          1
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:             "irq_handler"
+      Value:               0x000081F4  (33268)
+      Size:                    0x0000  (0)
+    Index:                          2
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:             "nmi_handler"
+      Value:               0x000081E9  (33257)
+      Size:                    0x0000  (0)
+    Index:                          3
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:              "print_done"
+      Value:               0x000081A7  (33191)
+      Size:                    0x0000  (0)
+    Index:                          4
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:              "print_loop"
+      Value:               0x0000819C  (33180)
+      Size:                    0x0000  (0)
+    Index:                          5
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:            "print_string"
+      Value:               0x00008199  (33177)
+      Size:                    0x0000  (0)
+    Index:                          6
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:             "delay_inner"
+      Value:               0x0000818F  (33167)
+      Size:                    0x0000  (0)
+    Index:                          7
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:             "delay_outer"
+      Value:               0x0000818D  (33165)
+      Size:                    0x0000  (0)
+    Index:                          8
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:        "print_basic_done"
+      Value:               0x00008187  (33159)
+      Size:                    0x0000  (0)
+    Index:                          9
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:          "from_basic_msg"
+      Value:               0x000081CB  (33227)
+      Size:                    0x0000  (0)
+    Index:                         10
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:        "print_basic_loop"
+      Value:               0x0000817B  (33147)
+      Size:                    0x0000  (0)
+    Index:                         11
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:        "print_hello_done"
+      Value:               0x00008178  (33144)
+      Size:                    0x0000  (0)
+    Index:                         12
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:         "hello_world_msg"
+      Value:               0x000081BF  (33215)
+      Size:                    0x0000  (0)
+    Index:                         13
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:        "print_hello_loop"
+      Value:               0x0000816C  (33132)
+      Size:                    0x0000  (0)
+    Index:                         14
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:     "execute_print_basic"
+      Value:               0x00008179  (33145)
+      Size:                    0x0000  (0)
+    Index:                         15
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:              "long_delay"
+      Value:               0x00008188  (33160)
+      Size:                    0x0000  (0)
+    Index:                         16
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:     "execute_print_hello"
+      Value:               0x0000816A  (33130)
+      Size:                    0x0000  (0)
+    Index:                         17
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:                "run_demo"
+      Value:               0x0000814A  (33098)
+      Size:                    0x0000  (0)
+    Index:                         18
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:         "execute_command"
+      Value:               0x00008139  (33081)
+      Size:                    0x0000  (0)
+    Index:                         19
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:            "demo_program"
+      Value:               0x000081D7  (33239)
+      Size:                    0x0000  (0)
+    Index:                         20
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:            "command_loop"
+      Value:               0x0000812D  (33069)
+      Size:                    0x0000  (0)
+    Index:                         21
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:            "show_command"
+      Value:               0x0000812B  (33067)
+      Size:                    0x0000  (0)
+    Index:                         22
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:               "ready_msg"
+      Value:               0x000081BD  (33213)
+      Size:                    0x0000  (0)
+    Index:                         23
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:              "ready_loop"
+      Value:               0x0000811F  (33055)
+      Size:                    0x0000  (0)
+    Index:                         24
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:              "clear_vars"
+      Value:               0x0000810D  (33037)
+      Size:                    0x0000  (0)
+    Index:                         25
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:    "lcd_delay_long_inner"
+      Value:               0x000080FF  (33023)
+      Size:                    0x0000  (0)
+    Index:                         26
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:    "lcd_delay_long_outer"
+      Value:               0x000080FC  (33020)
+      Size:                    0x0000  (0)
+    Index:                         27
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:          "lcd_delay_loop"
+      Value:               0x000080F3  (33011)
+      Size:                    0x0000  (0)
+    Index:                         28
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:               "lcd_delay"
+      Value:               0x000080F0  (33008)
+      Size:                    0x0000  (0)
+    Index:                         29
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:          "lcd_delay_long"
+      Value:               0x000080F9  (33017)
+      Size:                    0x0000  (0)
+    Index:                         30
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:           "lcd_4bit_init"
+      Value:               0x00008054  (32852)
+      Size:                    0x0000  (0)
+    Index:                         31
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:         "lcd_instruction"
+      Value:               0x00008088  (32904)
+      Size:                    0x0000  (0)
+    Index:                         32
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:         "basic_main_loop"
+      Value:               0x0000811D  (33053)
+      Size:                    0x0000  (0)
+    Index:                         33
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:              "basic_init"
+      Value:               0x00008109  (33033)
+      Size:                    0x0000  (0)
+    Index:                         34
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:          "lcd_write_char"
+      Value:               0x000080BC  (32956)
+      Size:                    0x0000  (0)
+    Index:                         35
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:             "basic_start"
+      Value:               0x0000801F  (32799)
+      Size:                    0x0000  (0)
+    Index:                         36
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:         "startup_message"
+      Value:               0x000081AB  (33195)
+      Size:                    0x0000  (0)
+    Index:                         37
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:            "startup_loop"
+      Value:               0x00008013  (32787)
+      Size:                    0x0000  (0)
+    Index:                         38
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:                "lcd_init"
+      Value:               0x00008025  (32805)
+      Size:                    0x0000  (0)
+    Index:                         39
+      Type:                      0x28  (SYM_STD,SYM_LABEL,SYM_CONST,SYM_SIZE)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:                   "reset"
+      Value:               0x00008000  (32768)
+      Size:                    0x0000  (0)
+    Index:                         40
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:               "STACK_TOP"
+      Value:               0x000001FF  (511)
+    Index:                         41
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:             "LINE_BUFFER"
+      Value:               0x00000300  (768)
+    Index:                         42
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x01  (zeropage)
+      Owner:                        0
+      Name:               "VAR_START"
+      Value:               0x00000080  (128)
+    Index:                         43
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:               "BASIC_END"
+      Value:               0x00003FFF  (16383)
+    Index:                         44
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:             "BASIC_START"
+      Value:               0x00000200  (512)
+    Index:                         45
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x01  (zeropage)
+      Owner:                        0
+      Name:                      "RS"
+      Value:               0x00000020  (32)
+    Index:                         46
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x01  (zeropage)
+      Owner:                        0
+      Name:                      "RW"
+      Value:               0x00000040  (64)
+    Index:                         47
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x01  (zeropage)
+      Owner:                        0
+      Name:                       "E"
+      Value:               0x00000080  (128)
+    Index:                         48
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:                    "DDRA"
+      Value:               0x00006003  (24579)
+    Index:                         49
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:                    "DDRB"
+      Value:               0x00006002  (24578)
+    Index:                         50
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:                   "PORTA"
+      Value:               0x00006001  (24577)
+    Index:                         51
+      Type:                      0x00  (SYM_STD,SYM_EQUATE,SYM_CONST)
+      Address size:              0x02  (absolute)
+      Owner:                        0
+      Name:                   "PORTB"
+      Value:               0x00006000  (24576)
+basic_bios.o:
+  Exports:
+    Count:                          0
+=== SEGMENTS ===
+basic_bios.o:
+  Segments:
+    Count:                          6
+    Index:                          0
+      Name:                    "CODE"
+      Flags:                        0
+      Size:                       543
+      Alignment:                    1
+      Address size:              0x02  (absolute)
+      Fragment count:             319
+    Index:                          1
+      Name:                  "RODATA"
+      Flags:                        0
+      Size:                         0
+      Alignment:                    1
+      Address size:              0x02  (absolute)
+      Fragment count:               0
+    Index:                          2
+      Name:                     "BSS"
+      Flags:                        0
+      Size:                         0
+      Alignment:                    1
+      Address size:              0x02  (absolute)
+      Fragment count:               0
+    Index:                          3
+      Name:                    "DATA"
+      Flags:                        0
+      Size:                         0
+      Alignment:                    1
+      Address size:              0x02  (absolute)
+      Fragment count:               0
+    Index:                          4
+      Name:                "ZEROPAGE"
+      Flags:                        0
+      Size:                         0
+      Alignment:                    1
+      Address size:              0x01  (zeropage)
+      Fragment count:               0
+    Index:                          5
+      Name:                    "NULL"
+      Flags:                        0
+      Size:                         0
+      Alignment:                    1
+      Address size:              0x02  (absolute)
+      Fragment count:               0

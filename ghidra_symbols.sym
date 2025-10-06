@@ -1,0 +1,80 @@
+# Ghidra Symbol Import File for Ben Eater 65C02 BASIC Interpreter
+# Format: ADDRESS SYMBOL_NAME [DESCRIPTION]
+# Use File -> Import -> Symbol Table in Ghidra
+
+# === SYSTEM ENTRY POINTS ===
+8000 reset "System reset/boot entry point"
+801F basic_start "BASIC interpreter main entry"
+8025 lcd_init "LCD HD44780 initialization"
+80BC lcd_write_char "LCD character output function"
+8199 print_string "Print string to LCD"
+8139 execute_command "Command execution dispatcher"
+811D basic_main_loop "Main BASIC interpreter loop"
+8109 basic_init "BASIC system initialization"
+
+# === LCD INTERFACE ROUTINES ===
+8054 lcd_4bit_init "LCD 4-bit mode initialization"
+8088 lcd_instruction "Send LCD instruction"
+80F0 lcd_delay "Standard LCD delay routine"
+80F9 lcd_delay_long "Long LCD delay routine"
+80F3 lcd_delay_loop "LCD delay loop implementation"
+80FC lcd_delay_long_outer "Long delay outer loop"
+80FF lcd_delay_long_inner "Long delay inner loop"
+
+# === BASIC COMMAND HANDLERS ===
+816A execute_print_hello "Execute PRINT HELLO command"
+8179 execute_print_basic "Execute PRINT BASIC command"
+814A run_demo "Run demonstration program"
+812B show_command "Show command prompt"
+812D command_loop "Command processing loop"
+810D clear_vars "Clear system variables"
+
+# === STRING OUTPUT ROUTINES ===
+8199 print_string "Generic string print routine"
+819C print_loop "String printing loop"
+81A7 print_done "String printing completion"
+816C print_hello_loop "HELLO WORLD print loop"
+8178 print_hello_done "HELLO WORLD print completion"  
+817B print_basic_loop "FROM BASIC print loop"
+8187 print_basic_done "FROM BASIC print completion"
+
+# === DELAY AND TIMING ===
+8188 long_delay "Long timing delay routine"
+818D delay_outer "Delay outer loop"
+818F delay_inner "Delay inner loop"
+
+# === INTERRUPT HANDLERS ===
+81E9 nmi_handler "NMI interrupt handler"
+81F4 irq_handler "IRQ interrupt handler"
+
+# === STRING DATA ===
+81AB startup_message "System startup message string"
+81BD ready_msg "Ready prompt message"
+81BF hello_world_msg "HELLO WORLD string literal"
+81CB from_basic_msg "FROM BASIC! string literal"
+81D7 demo_program "Demonstration program string"
+
+# === SYSTEM VARIABLES AND CONSTANTS ===
+FFE0 unused_space "Unused ROM space marker"
+
+# === HARDWARE CONSTANTS ===
+6000 PORTB "VIA Port B Data Register"
+6001 PORTA "VIA Port A Data Register (LCD interface)"
+6002 DDRB "VIA Port B Data Direction Register"
+6003 DDRA "VIA Port A Data Direction Register"
+
+# === MEMORY LAYOUT CONSTANTS ===
+0080 VAR_START "Variable storage start address"
+01FF STACK_TOP "System stack top address"
+0200 BASIC_START "BASIC program start address"
+0300 LINE_BUFFER "Command line input buffer"
+3FFF BASIC_END "BASIC program end address"
+
+# === LCD CONTROL BITS ===
+0020 RS "LCD Register Select bit (PA5)"
+0040 RW "LCD Read/Write bit (PA6)"
+0080 E "LCD Enable bit (PA7)"
+
+# === EXECUTION FLOW MARKERS ===
+8013 startup_loop "System startup loop"
+811F ready_loop "Ready state loop"

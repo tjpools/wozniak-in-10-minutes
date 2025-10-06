@@ -1,0 +1,38 @@
+# Ben Eater 65C02 BASIC Interpreter Build Artifacts
+# Generated files that can be recreated from source
+
+# Compiled binaries
+*.bin
+*.hex
+*.o
+*.out
+*.map
+*.tmp
+
+# Analysis artifacts (can be regenerated with 'make ghidra')
+analysis_*.txt
+basic_bios_disasm.s
+basic_bios_hexdump.txt
+memory_map.txt
+function_map.txt
+analysis_report.md
+basic_bios_symbols.txt
+basic_bios_disassembly.txt
+
+# Editor and OS files
+.DS_Store
+.vscode/
+*~
+*.swp
+*.swo
+
+# Temporary files
+temp/
+tmp/
+
+# IDE files
+.idea/
+*.iml
+
+# Build system cache
+.make/

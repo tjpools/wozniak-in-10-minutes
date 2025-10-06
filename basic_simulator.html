@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ben Eater 65C02 BASIC Simulator</title>
+    <style>
+        body { font-family: 'Courier New', monospace; background: #000; color: #0f0; }
+        .computer { border: 2px solid #0f0; padding: 20px; margin: 20px; background: #001; }
+        .lcd { 
+            background: #004; 
+            color: #0ff; 
+            border: 1px solid #0f0; 
+            padding: 10px; 
+            font-size: 20px;
+            width: 320px;
+            height: 60px;
+            font-weight: bold;
+        }
+        .controls { margin: 20px 0; }
+        button { 
+            background: #0f0; 
+            color: #000; 
+            border: none; 
+            padding: 10px 20px; 
+            margin: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .status { margin: 10px 0; color: #ff0; }
+        .memory { font-size: 12px; color: #888; }
+    </style>
+</head>
+<body>
+    <h1>Ben Eater 65C02 BASIC Computer Simulator</h1>
+    
+    <div class="computer">
+        <h3>16x2 LCD Display</h3>
+        <div class="lcd" id="lcd">
+            <div id="line1">Ben's 65C02 BASIC</div>
+            <div id="line2"></div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="powerOn()">Power On</button>
+            <button onclick="reset()">Reset</button>
+            <button onclick="step()">Step</button>
+            <button onclick="run()">Run</button>
+            <button onclick="stop()">Stop</button>
+        </div>
+        
+        <div class="status" id="status">System Ready</div>
+        
+        <div class="memory">
+            <strong>Memory Map:</strong><br>
+            $8000-$FFFF: ROM (BASIC Interpreter)<br>
+            $6000-$600F: VIA 6522 I/O<br>
+            $0000-$3FFF: RAM<br>
+        </div>
+    </div>
+
+    <script>
+        let pc = 0x8000;  // Program Counter
+        let cycles = 0;
+        let running = false;
+        let step_mode = false;
+        
+        // BASIC program sequence
+        const sequence = [
+            { line1: "Ben's 65C02 BASIC", line2: "", delay: 2000 },
+            { line1: ">PRINT HELLO WORLD", line2: "", delay: 1000 },
+            { line1: ">PRINT HELLO WORLD", line2: "HELLO WORLD", delay: 2000 },
+            { line1: ">PRINT HELLO WORLD", line2: "FROM BASIC!", delay: 2000 },
+            { line1: "", line2: "", delay: 500 }
+        ];
+        
+        let currentStep = 0;
+        
+        function updateLCD(line1, line2) {
+            document.getElementById('line1').textContent = line1.padEnd(16).substring(0, 16);
+            document.getElementById('line2').textContent = line2.padEnd(16).substring(0, 16);
+        }
+        
+        function updateStatus(msg) {
+            document.getElementById('status').textContent = msg;
+        }
+        
+        function powerOn() {
+            updateStatus("Booting 65C02 system...");
+            pc = 0x8000;
+            cycles = 0;
+            currentStep = 0;
+            setTimeout(() => {
+                updateStatus("BASIC Interpreter loaded");
+                run();
+            }, 500);
+        }
+        
+        function reset() {
+            stop();
+            updateLCD("", "");
+            updateStatus("System Reset");
+            pc = 0x8000;
+            cycles = 0;
+            currentStep = 0;
+        }
+        
+        function step() {
+            if (currentStep < sequence.length) {
+                const current = sequence[currentStep];
+                updateLCD(current.line1, current.line2);
+                updateStatus(`PC: $${pc.toString(16).toUpperCase().padStart(4, '0')} - Cycles: ${cycles}`);
+                currentStep++;
+                cycles += 100;
+                pc += 3;
+                
+                if (currentStep >= sequence.length) {
+                    setTimeout(() => { currentStep = 1; }, 1000);
+                }
+            }
+        }
+        
+        function run() {
+            if (running) return;
+            running = true;
+            updateStatus("Running BASIC interpreter...");
+            executeLoop();
+        }
+        
+        function executeLoop() {
+            if (!running) return;
+            
+            if (currentStep < sequence.length) {
+                const current = sequence[currentStep];
+                updateLCD(current.line1, current.line2);
+                cycles += 1000;
+                pc += 10;
+                
+                setTimeout(() => {
+                    currentStep++;
+                    if (currentStep >= sequence.length) {
+                        currentStep = 1; // Loop back to start of BASIC program
+                    }
+                    executeLoop();
+                }, current.delay);
+            }
+        }
+        
+        function stop() {
+            running = false;
+            updateStatus("Execution stopped");
+        }
+        
+        // Initialize
+        updateLCD("System Ready", "Press Power On");
+        updateStatus("65C02 system initialized");
+    </script>
+</body>
+</html>

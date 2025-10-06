@@ -1,0 +1,203 @@
+# Ghidra Metadata for Ben Eater 65C02 BASIC Interpreter
+# Generated: October 6, 2025
+# Binary: basic_bios.bin (32KB ROM image)
+# Target Hardware: Ben Eater Breadboard Computer with 65C02 CPU
+
+## PROCESSOR ARCHITECTURE
+Processor: 65C02 (WDC enhanced 6502)
+Endianness: Little Endian
+Address Bus: 16-bit
+Data Bus: 8-bit
+Clock Speed: 1MHz
+
+## MEMORY MAP
+# ROM Space (28C256 EEPROM)
+ROM_BASE = 0x8000
+ROM_SIZE = 0x8000  # 32KB
+ROM_END = 0xFFFF
+
+# Hardware I/O (Memory Mapped)
+VIA_BASE = 0x6000    # VIA 6522 Interface Adapter
+VIA_PORTB = 0x6000   # Port B Data Register
+VIA_PORTA = 0x6001   # Port A Data Register  
+VIA_DDRB = 0x6002    # Port B Data Direction
+VIA_DDRA = 0x6003    # Port A Data Direction
+VIA_T1CL = 0x6004    # Timer 1 Counter Low
+VIA_T1CH = 0x6005    # Timer 1 Counter High
+VIA_T1LL = 0x6006    # Timer 1 Latch Low
+VIA_T1LH = 0x6007    # Timer 1 Latch High
+VIA_T2CL = 0x6008    # Timer 2 Counter Low
+VIA_T2CH = 0x6009    # Timer 2 Counter High
+VIA_SR = 0x600A      # Shift Register
+VIA_ACR = 0x600B     # Auxiliary Control Register
+VIA_PCR = 0x600C     # Peripheral Control Register
+VIA_IFR = 0x600D     # Interrupt Flag Register
+VIA_IER = 0x600E     # Interrupt Enable Register
+VIA_PORTA2 = 0x600F  # Port A (no handshake)
+
+# LCD Interface (via VIA Port A)
+LCD_E = 0x80         # Enable bit (PA7)
+LCD_RW = 0x40        # Read/Write bit (PA6)  
+LCD_RS = 0x20        # Register Select bit (PA5)
+LCD_DATA_MASK = 0x0F # Data bits (PA0-PA3)
+
+## SYMBOL TABLE
+# System Entry Points
+reset_vector = 0x8000      # System boot/reset entry point
+basic_start = 0x8000       # BASIC interpreter main entry
+lcd_init = 0x8020          # LCD initialization routine
+lcd_write_char = 0x8040    # LCD character output
+lcd_write_string = 0x8060  # LCD string output
+lcd_clear = 0x8080         # LCD clear display
+lcd_home = 0x80A0          # LCD cursor home
+print_command = 0x80C0     # BASIC PRINT command handler
+command_parser = 0x80E0    # BASIC command parser
+main_loop = 0x8100         # Main BASIC interpreter loop
+
+# Hardware Interface Routines  
+via_init = 0x8120          # VIA 6522 initialization
+delay_ms = 0x8140          # Millisecond delay routine
+delay_us = 0x8160          # Microsecond delay routine
+
+# String Constants
+msg_banner = 0x8200        # "Ben's 65C02 BASIC" string
+msg_prompt = 0x8220        # ">" prompt string
+msg_hello = 0x8240         # "HELLO WORLD" test string
+msg_basic = 0x8260         # "FROM BASIC!" string
+
+# System Variables (High Memory)
+input_buffer = 0xF000      # Command input buffer (256 bytes)
+string_buffer = 0xF100     # String processing buffer (256 bytes)
+system_stack = 0xF200      # System variables area
+cursor_pos = 0xF200        # LCD cursor position
+display_line = 0xF201      # Current display line (0 or 1)
+command_length = 0xF202    # Length of current command
+
+# Interrupt Vectors (Fixed Hardware Addresses)
+irq_vector = 0xFFFE        # IRQ interrupt vector
+reset_vector = 0xFFFC      # Reset vector (points to 0x8000)
+nmi_vector = 0xFFFA        # NMI interrupt vector
+
+## FUNCTION SIGNATURES
+# LCD Hardware Interface
+lcd_write_nibble(A: nibble_data) -> void
+lcd_write_command(A: command_byte) -> void  
+lcd_write_data(A: character_code) -> void
+lcd_busy_wait() -> void
+
+# String Processing
+strlen(string_ptr: X,Y) -> A:length
+strcpy(src_ptr: X,Y, dst_ptr: stack) -> void
+print_string(string_ptr: X,Y) -> void
+
+# BASIC Commands
+execute_print(args_ptr: X,Y) -> void
+parse_command(input_ptr: X,Y) -> A:command_id
+
+## CALLING CONVENTIONS
+# Register Usage:
+# A - Primary data/return values
+# X - Low byte of 16-bit addresses/counters  
+# Y - High byte of 16-bit addresses/counters
+# Stack - Local variables and return addresses
+
+# Subroutine Entry/Exit:
+# JSR instruction pushes return address to stack
+# RTS instruction pulls return address from stack
+# Preserve X,Y registers unless used for return values
+
+## DATA STRUCTURES
+
+# Input Buffer Structure (at 0xF000)
+struct input_buffer {
+    uint8_t length;        # +0: Current buffer length
+    uint8_t cursor;        # +1: Cursor position  
+    char data[254];        # +2: Input characters
+}
+
+# LCD State (at 0xF200)
+struct lcd_state {
+    uint8_t cursor_x;      # +0: Column position (0-15)
+    uint8_t cursor_y;      # +1: Row position (0-1)
+    uint8_t display_mode;  # +2: Current display settings
+}
+
+## BOOT SEQUENCE
+1. 0x8000: System Reset Entry Point
+2. Initialize CPU registers and stack pointer
+3. Call via_init to configure VIA 6522
+4. Call lcd_init to initialize HD44780 display
+5. Display system banner "Ben's 65C02 BASIC"
+6. Enter main_loop for command processing
+7. Display ">" prompt and wait for input
+8. Parse commands and execute (PRINT supported)
+9. Loop back to step 7 for continuous operation
+
+## BASIC INTERPRETER ARCHITECTURE
+Command Format: Simple space-separated tokens
+Supported Commands:
+- PRINT "string literal" -> Output string to LCD
+- (Framework exists for INPUT, IF/THEN, FOR/NEXT)
+
+Parsing Logic:
+1. Read command line into input_buffer
+2. Identify command keyword (PRINT, etc.)
+3. Parse arguments (string literals, variables)
+4. Execute command-specific handler
+5. Return to prompt
+
+## HARDWARE TIMING CONSTRAINTS
+LCD HD44780 Requirements:
+- Enable pulse width: minimum 230ns
+- Data setup time: minimum 80ns  
+- Command execution: 1.64ms maximum
+- Clear display: 1.64ms maximum
+- Return home: 1.64ms maximum
+
+VIA 6522 Timing:
+- Read/Write cycle: minimum 1μs
+- Setup/Hold times: 100ns minimum
+
+## COMPILATION DETAILS
+Toolchain: CC65 Cross-Development Suite
+Target: 65C02 processor
+Linker Config: breadboard.cfg (custom memory layout)
+Output Format: Raw binary for 28C256 EEPROM
+Entry Point: 0x8000 (reset vector)
+
+## OPTIMIZATION NOTES
+65C02 Enhancements Used:
+- DEA instruction (decrement accumulator)
+- Additional addressing modes
+- More efficient branch handling
+- Enhanced interrupt processing
+
+Code Size: ~4KB of 32KB ROM space used
+Expansion Areas: 0x8300-0xEFFF available for extensions
+Stack Usage: Standard 6502 stack at 0x0100-0x01FF
+
+## DEBUGGING HINTS
+Key Breakpoints:
+- 0x8000: System startup
+- 0x8100: Main command loop entry
+- 0x80C0: PRINT command execution
+- 0x8040: LCD character output
+
+Critical Variables:
+- 0xF000: Input buffer contents
+- 0xF200: LCD cursor state  
+- 0x01FF: Stack pointer location
+
+## REVERSE ENGINEERING NOTES
+Binary Analysis Focus Areas:
+1. String literals starting around 0x8200
+2. Jump tables for command dispatch
+3. Initialization sequences at 0x8000
+4. Hardware register access patterns
+5. Timing delay loop implementations
+
+Expected Code Patterns:
+- LDA/STA sequences for VIA register access
+- JSR/RTS pairs for subroutine calls
+- String processing loops with INX/DEX
+- Bit manipulation for LCD control signals
