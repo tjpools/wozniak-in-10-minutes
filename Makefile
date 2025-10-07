@@ -18,6 +18,7 @@ LDFLAGS = -C $(CONFIG)
 # Source files
 ASM_SOURCES = bios.s
 C_SOURCES = bios.c
+INTERRUPT_SOURCES = basic_interrupt_driven.s
 
 # Output files
 ASM_TARGET = bios_asm.bin
@@ -25,7 +26,7 @@ C_TARGET = bios_c.bin
 HEX_ASM = bios_asm.hex
 HEX_C = bios_c.hex
 
-.PHONY: all clean asm c hex help ben basic symbols sim ghidra
+.PHONY: all clean asm c hex help ben basic symbols sim ghidra buffer_test buffer_disasm interrupt enhanced
 
 # Default target - build both versions
 all: asm c
@@ -105,6 +106,58 @@ basic_bios.hex: basic_bios.bin
 	@echo "Creating BASIC BIOS HEX file: $@"
 	@xxd -g 1 -u $< > $@.tmp && mv $@.tmp $@
 
+# Interrupt-driven BASIC interpreter
+interrupt: basic_interrupt.bin basic_interrupt.hex
+
+# Enhanced BASIC interpreter with multiple commands
+enhanced: basic_enhanced.bin basic_enhanced.hex
+
+basic_enhanced.bin: basic_enhanced.s $(CONFIG)
+	@echo "Building Enhanced BASIC interpreter..."
+	$(ASM) $(AFLAGS) -o basic_enhanced.o basic_enhanced.s
+	$(LINK) $(LDFLAGS) -o $@ basic_enhanced.o
+	@echo "Enhanced BASIC: $@ (size: $$(stat -c%s $@) bytes)"
+
+basic_enhanced.hex: basic_enhanced.bin
+	@echo "Creating Enhanced BASIC HEX file: $@"
+	@xxd -g 1 -u $< > $@.tmp && mv $@.tmp $@
+
+# Buffer test target
+buffer_test: hello_buffer_test.bin hello_buffer_test.hex
+
+hello_buffer_test.bin: hello_buffer_test.s $(CONFIG)
+	@echo "Building Hello World Buffer Test..."
+	$(ASM) $(AFLAGS) -o hello_buffer_test.o hello_buffer_test.s
+	$(LINK) $(LDFLAGS) -o $@ hello_buffer_test.o
+	@echo "Buffer Test: $@ (size: $$(stat -c%s $@) bytes)"
+
+hello_buffer_test.hex: hello_buffer_test.bin
+	@echo "Creating Buffer Test HEX file: $@"
+	@xxd -g 1 -u $< > $@.tmp && mv $@.tmp $@
+
+# Buffer disassembly demo target
+buffer_disasm: hello_buffer_disasm.bin hello_buffer_disasm.hex
+
+hello_buffer_disasm.bin: hello_buffer_disasm.s $(CONFIG)
+	@echo "Building Hello World Buffer Test with Disassembly..."
+	$(ASM) $(AFLAGS) -o hello_buffer_disasm.o hello_buffer_disasm.s
+	$(LINK) $(LDFLAGS) -o $@ hello_buffer_disasm.o
+	@echo "Buffer Disasm: $@ (size: $$(stat -c%s $@) bytes)"
+
+hello_buffer_disasm.hex: hello_buffer_disasm.bin
+	@echo "Creating Buffer Disassembly HEX file: $@"
+	@xxd -g 1 -u $< > $@.tmp && mv $@.tmp $@
+
+basic_interrupt.bin: basic_interrupt_simple.s $(CONFIG)
+	@echo "Building Interrupt-Driven BASIC interpreter..."
+	$(ASM) $(AFLAGS) -o basic_interrupt.o basic_interrupt_simple.s
+	$(LINK) $(LDFLAGS) -o $@ basic_interrupt.o
+	@echo "Interrupt BASIC: $@ (size: $$(stat -c%s $@) bytes)"
+
+basic_interrupt.hex: basic_interrupt.bin
+	@echo "Creating Interrupt BASIC HEX file: $@"
+	@xxd -g 1 -u $< > $@.tmp && mv $@.tmp $@
+
 # Build hex files for EEPROM programming
 hex: $(HEX_ASM) $(HEX_C)
 
@@ -142,6 +195,10 @@ help:
 	@echo "  asm        - Build Assembly version only"
 	@echo "  c          - Build C version only"
 	@echo "  basic      - Build BASIC interpreter version"
+	@echo "  interrupt  - Build interrupt-driven BASIC interpreter"
+	@echo "  enhanced   - Build enhanced multi-command BASIC interpreter"
+	@echo "  buffer_test- Build Hello World circular buffer test"
+	@echo "  buffer_disasm- Build buffer test with 6502 disassembly display"
 	@echo "  ben        - Build Ben Eater style a.out"
 	@echo "  hex        - Generate HEX files for EEPROM programming"
 	@echo "  symbols    - Generate symbol analysis files"

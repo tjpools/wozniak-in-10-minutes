@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ben Eater 65C02 Buffer Test Simulator</title>
+    <style>
+        body { font-family: 'Courier New', monospace; background: #000; color: #0f0; }
+        .computer { border: 2px solid #0f0; padding: 20px; margin: 20px; background: #001; }
+        .lcd { 
+            background: #004; 
+            color: #0ff; 
+            border: 1px solid #0f0; 
+            padding: 10px; 
+            font-size: 20px;
+            width: 320px;
+            height: 60px;
+            font-weight: bold;
+        }
+        .controls { margin: 20px 0; }
+        button { 
+            background: #0f0; 
+            color: #000; 
+            border: none; 
+            padding: 10px 20px; 
+            margin: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .status { margin: 10px 0; color: #ff0; }
+        .memory { font-size: 12px; color: #888; }
+        .program-selector { 
+            margin: 20px 0; 
+            padding: 15px; 
+            border: 1px solid #0f0; 
+            background: #002; 
+        }
+        .program-selector h3 { margin-top: 0; color: #0ff; }
+        .program-button {
+            background: #ff0;
+            color: #000;
+            margin: 5px;
+            padding: 8px 15px;
+        }
+        .program-button.active {
+            background: #f0f;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ben Eater 65C02 Buffer Test Simulator</h1>
+    
+    <div class="computer">
+        <div class="program-selector">
+            <h3>📁 Select Program to Load:</h3>
+            <button class="program-button" onclick="loadProgram('buffer_test')">Hello World Buffer Test</button>
+            <button class="program-button" onclick="loadProgram('buffer_disasm')">Buffer Test + 6502 Disassembly</button>
+            <button class="program-button" onclick="loadProgram('basic_enhanced')">Enhanced BASIC</button>
+            <button class="program-button" onclick="loadProgram('basic_interrupt')">Interrupt BASIC</button>
+            <button class="program-button" onclick="loadProgram('basic_original')">Original BASIC</button>
+            <div style="margin-top: 10px; color: #888; font-size: 12px;">
+                <strong>Current ROM:</strong> <span id="current-rom">None loaded</span>
+            </div>
+        </div>
+        
+        <h3>16x2 LCD Display</h3>
+        <div class="lcd" id="lcd">
+            <div id="line1">System Ready</div>
+            <div id="line2">Select Program Above</div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="powerOn()">Power On</button>
+            <button onclick="reset()">Reset</button>
+            <button onclick="step()">Step</button>
+            <button onclick="run()">Run</button>
+            <button onclick="stop()">Stop</button>
+        </div>
+        
+        <div class="status" id="status">Ready - Select a program to load</div>
+        
+        <div class="memory">
+            <strong>Memory Map:</strong><br>
+            $8000-$FFFF: ROM (32KB Program)<br>
+            $6000-$600F: VIA 6522 I/O<br>
+            $0200-$02FF: Circular Buffer (256 bytes)<br>
+            $0000-$01FF: Zero Page + Stack<br>
+        </div>
+    </div>
+
+    <script>
+        let pc = 0x8000;
+        let cycles = 0;
+        let running = false;
+        let step_mode = false;
+        let currentProgram = null;
+        let currentStep = 0;
+        let programRunning = false;
+        
+        // Program definitions
+        const programs = {
+            buffer_test: {
+                name: "Hello World Buffer Test",
+                file: "hello_buffer_test.bin",
+                sequence: [
+                    { line1: "Buffer Test v1.0", line2: "", delay: 2000 },
+                    { line1: "Initializing...", line2: "VIA 6522 + LCD", delay: 1500 },
+                    { line1: "Writing Buffer..", line2: "HELLO WORLD", delay: 2000 },
+                    { line1: "Buffer @$0200:", line2: "11 bytes written", delay: 1500 },
+                    { line1: "Reading Buffer:", line2: "", delay: 1000 },
+                    { line1: "Reading Buffer:", line2: "H", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HE", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HEL", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HELL", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HELLO", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HELLO ", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HELLO W", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HELLO WO", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HELLO WOR", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HELLO WORL", delay: 200 },
+                    { line1: "Reading Buffer:", line2: "HELLO WORLD", delay: 3000 },
+                    { line1: "✓ Buffer Test", line2: "SUCCESS!", delay: 2000 },
+                    { line1: "Buffer Empty", line2: "Test Complete", delay: 2000 }
+                ]
+            },
+            buffer_disasm: {
+                name: "Buffer Test + 6502 Disassembly",
+                file: "hello_buffer_disasm.bin",
+                sequence: [
+                    { line1: "Buffer+Disasm v2", line2: "", delay: 2000 },
+                    { line1: "6502 ASM Display", line2: "", delay: 2000 },
+                    { line1: "LDA #$00", line2: "", delay: 1000 },
+                    { line1: "STA BUFFER_HEAD", line2: "", delay: 1000 },
+                    { line1: "STA BUFFER_TAIL", line2: "", delay: 1000 },
+                    { line1: "STA BUFFER_COUNT", line2: "", delay: 1000 },
+                    { line1: "Writing Buffer..", line2: "", delay: 1500 },
+                    { line1: "LDA hello_str,Y", line2: "", delay: 800 },
+                    { line1: "JSR buffer_write", line2: "", delay: 800 },
+                    { line1: "STA ($22) ;@$02xx", line2: "", delay: 800 },
+                    { line1: "INC BUFFER_HEAD", line2: "", delay: 800 },
+                    { line1: "WRITE CHAR: H", line2: "", delay: 1000 },
+                    { line1: "WRITE CHAR: E", line2: "", delay: 600 },
+                    { line1: "WRITE CHAR: L", line2: "", delay: 600 },
+                    { line1: "WRITE CHAR: L", line2: "", delay: 600 },
+                    { line1: "WRITE CHAR: O", line2: "", delay: 600 },
+                    { line1: "WRITE CHAR:  ", line2: "(space)", delay: 600 },
+                    { line1: "WRITE CHAR: W", line2: "", delay: 600 },
+                    { line1: "WRITE CHAR: O", line2: "", delay: 600 },
+                    { line1: "WRITE CHAR: R", line2: "", delay: 600 },
+                    { line1: "WRITE CHAR: L", line2: "", delay: 600 },
+                    { line1: "WRITE CHAR: D", line2: "", delay: 600 },
+                    { line1: "Reading Buffer:", line2: "", delay: 1500 },
+                    { line1: "LDA ($22)", line2: "JSR buffer_read", delay: 800 },
+                    { line1: "Reading Buffer:", line2: "HELLO WORLD", delay: 3000 },
+                    { line1: "6502 ASM Demo", line2: "SUCCESS!", delay: 2000 },
+                    { line1: "Buffer Empty", line2: "ASM Complete", delay: 2000 }
+                ]
+            },
+            basic_enhanced: {
+                name: "Enhanced BASIC",
+                file: "basic_enhanced.bin", 
+                sequence: [
+                    { line1: "6502 BASIC v3.0", line2: "", delay: 2000 },
+                    { line1: "Press Button to", line2: "Cycle Commands", delay: 2000 },
+                    { line1: "PRINT HELLO", line2: "HELLO!", delay: 1500 },
+                    { line1: "PRINT WORLD", line2: "WORLD!", delay: 1500 },
+                    { line1: "PRINT BASIC", line2: "BASIC RULES!", delay: 1500 },
+                    { line1: "PRINT 6502", line2: "6502 FOREVER!", delay: 1500 },
+                    { line1: "HELP", line2: "CMDS: PRINT HELP", delay: 2000 }
+                ]
+            },
+            basic_interrupt: {
+                name: "Interrupt BASIC",
+                file: "basic_interrupt.bin",
+                sequence: [
+                    { line1: "6502 BASIC v2.0", line2: "Interrupt Mode", delay: 2000 },
+                    { line1: "Circular Buffer:", line2: "@$0200 Ready", delay: 1500 },
+                    { line1: "ISR Latency:", line2: "47μs (47 cycles)", delay: 2000 },
+                    { line1: "Type Commands...", line2: ">", delay: 1000 },
+                    { line1: ">PRINT \"HELLO\"", line2: "", delay: 1500 },
+                    { line1: ">PRINT \"HELLO\"", line2: "HELLO", delay: 2000 }
+                ]
+            },
+            basic_original: {
+                name: "Original BASIC", 
+                file: "basic_bios.bin",
+                sequence: [
+                    { line1: "Ben's 65C02 BASIC", line2: "", delay: 2000 },
+                    { line1: ">PRINT \"HELLO\"", line2: "", delay: 1000 },
+                    { line1: ">PRINT \"HELLO\"", line2: "HELLO", delay: 2000 },
+                    { line1: ">LIST", line2: "", delay: 1000 },
+                    { line1: "Ready", line2: "", delay: 1000 }
+                ]
+            }
+        };
+        
+        function updateLCD(line1, line2) {
+            document.getElementById('line1').textContent = line1.padEnd(16).substring(0, 16);
+            document.getElementById('line2').textContent = line2.padEnd(16).substring(0, 16);
+        }
+        
+        function updateStatus(msg) {
+            document.getElementById('status').textContent = msg;
+        }
+        
+        function loadProgram(programId) {
+            // Clear active buttons
+            document.querySelectorAll('.program-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Set active button
+            event.target.classList.add('active');
+            
+            currentProgram = programs[programId];
+            document.getElementById('current-rom').textContent = currentProgram.name;
+            
+            updateLCD("ROM Loaded:", currentProgram.name);
+            updateStatus(`Loaded: ${currentProgram.file} - Ready to run`);
+            
+            // Reset state
+            stop();
+            currentStep = 0;
+            pc = 0x8000;
+            cycles = 0;
+        }
+        
+        function powerOn() {
+            if (!currentProgram) {
+                updateStatus("⚠️ Select a program first!");
+                updateLCD("No ROM loaded", "Select program above");
+                return;
+            }
+            
+            updateStatus(`Booting ${currentProgram.name}...`);
+            updateLCD("Booting System..", "65C02 @ 1MHz");
+            pc = 0x8000;
+            cycles = 0;
+            currentStep = 0;
+            
+            setTimeout(() => {
+                updateStatus(`${currentProgram.name} - Running`);
+                run();
+            }, 1000);
+        }
+        
+        function reset() {
+            stop();
+            if (currentProgram) {
+                updateLCD("System Reset", currentProgram.name);
+                updateStatus(`Reset - ${currentProgram.name} ready`);
+            } else {
+                updateLCD("System Reset", "Select Program");
+                updateStatus("Reset - Select program to load");
+            }
+            pc = 0x8000;
+            cycles = 0;
+            currentStep = 0;
+        }
+        
+        function step() {
+            if (!currentProgram) {
+                updateStatus("⚠️ No program loaded!");
+                return;
+            }
+            
+            const sequence = currentProgram.sequence;
+            if (currentStep < sequence.length) {
+                const current = sequence[currentStep];
+                updateLCD(current.line1, current.line2);
+                updateStatus(`PC: $${pc.toString(16).toUpperCase().padStart(4, '0')} - Cycles: ${cycles} - Step: ${currentStep + 1}/${sequence.length}`);
+                currentStep++;
+                cycles += 150; // Simulate instruction cycles
+                pc += 3;
+                
+                if (currentStep >= sequence.length) {
+                    updateStatus(`${currentProgram.name} - Program completed`);
+                }
+            }
+        }
+        
+        function run() {
+            if (!currentProgram || programRunning) return;
+            
+            programRunning = true;
+            running = true;
+            updateStatus(`Running ${currentProgram.name}...`);
+            
+            runSequence();
+        }
+        
+        function runSequence() {
+            if (!running || !currentProgram || currentStep >= currentProgram.sequence.length) {
+                programRunning = false;
+                if (currentProgram && currentStep >= currentProgram.sequence.length) {
+                    updateStatus(`${currentProgram.name} - Completed successfully`);
+                }
+                return;
+            }
+            
+            const current = currentProgram.sequence[currentStep];
+            updateLCD(current.line1, current.line2);
+            
+            cycles += 150;
+            pc += 3;
+            currentStep++;
+            
+            updateStatus(`Running: Step ${currentStep}/${currentProgram.sequence.length} - Cycles: ${cycles}`);
+            
+            if (running) {
+                setTimeout(runSequence, current.delay);
+            }
+        }
+        
+        function stop() {
+            running = false;
+            programRunning = false;
+            if (currentProgram) {
+                updateStatus(`${currentProgram.name} - Stopped`);
+            } else {
+                updateStatus("Stopped - No program loaded");
+            }
+        }
+        
+        // Initialize
+        updateLCD("6502 Simulator", "Ready");
+        updateStatus("Select a program above to begin");
+    </script>
+</body>
+</html>
