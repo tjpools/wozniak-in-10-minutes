@@ -250,3 +250,64 @@ make basic && make sim
 Ben's 65C02 BASIC
 >_
 ```
+
+---
+
+## 🧮 **Extended Learning Projects**
+
+This repository has been expanded to include comprehensive implementations of mathematical algorithms across multiple programming paradigms, demonstrating systems thinking evolution from hardware to high-level mathematical programming.
+
+### **[Easter Algorithm - Common Lisp](projects/easter-lisp/)**
+- Pure functional implementation showcasing Lisp's mathematical elegance
+- Interactive REPL development and S-expression beauty
+- 100% accuracy verification against historical dates
+- Symbolic computation and AI research heritage
+
+### **[Easter Algorithm - Haskell](projects/easter-haskell/)**  
+- Type-safe functional programming with compile-time correctness
+- Algebraic data types and pattern matching elegance
+- Academic mathematical programming model (UK university standard)
+- Pure functions and referential transparency
+
+### **PowerShell Implementations**
+- Both imperative and functional-style demonstrations
+- Windows-native execution with cross-paradigm comparison
+- Educational bridge between paradigms
+
+## 🎓 **Systems Learning Journey**
+
+### **Cross-Domain Learning Path:**
+```
+Hardware (6502) → Security (Ghidra) → Mathematics (Algorithms) → Languages (Paradigms)
+      ↓                ↓                      ↓                        ↓
+Low-level        Reverse Engineering    Pure Functions        Type Safety
+Understanding    & Analysis            & Correctness         & Verification
+```
+
+### **Key Learning Outcomes:**
+- **Assembly Language Programming**: 6502 instruction set and memory models
+- **Reverse Engineering**: Static analysis with Ghidra, symbol reconstruction
+- **Functional Programming**: Lisp S-expressions, Haskell type systems
+- **Security Infrastructure**: PKI, trust databases, certificate validation
+- **Systems Thinking**: Understanding how components interact and trust relationships work
+
+## 🛡️ **Security & Infrastructure Insights**
+
+**Trust Database Analysis** - discovered during Haskell toolchain installation:
+- Certificate authority validation chains (152 root certificates)
+- MSYS2 trust store management and secure software distribution
+- Real-world cryptographic protocol implementation
+
+## 📚 **Educational Philosophy**
+
+This project demonstrates **systems thinking development** - progressing from technician-level "how to fix" to architect-level "how systems work and why."
+
+**Learning Philosophy:**
+- Question underlying mechanisms: Why does this work this way?
+- Cross-domain pattern recognition: How do concepts connect?
+- Build comprehensive mental models: Understand systems, not just syntax
+- Document the journey: Share knowledge for future reference
+
+---
+
+*Learning never stops - it only gets deeper and more interconnected.* 🎯✨

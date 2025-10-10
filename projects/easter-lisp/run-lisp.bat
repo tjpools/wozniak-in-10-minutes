@@ -1,0 +1,1 @@
+sbcl --eval "(load \"easter.lisp\")" --eval "(easter-calculator:main)" --quit
